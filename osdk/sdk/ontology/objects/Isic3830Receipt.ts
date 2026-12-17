@@ -1,11 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GradingRecord } from './GradingRecord.js';
-import type { ContaminationFlag } from './ContaminationFlag.js';
-import type { MaterialGradeCertification } from './MaterialGradeCertification.js';
-import type { ImpactReport } from './ImpactReport.js';
-import type { RecoveryOperator } from './RecoveryOperator.js';
+import type { Isic3830SchemeEntry } from './Isic3830SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,37 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RecoveryBatch {
+export namespace Isic3830Receipt {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'grossWeightKg'
-    | 'intakeTimestamp'
-    | 'isHazardous'
-    | 'materialCategory'
-    | 'operatorId'
-    | 'sourceFacilityId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly certifications: MaterialGradeCertification.ObjectSet;
-    readonly contaminationFlags: ContaminationFlag.ObjectSet;
-    readonly gradingRecords: GradingRecord.ObjectSet;
-    readonly impactReports: ImpactReport.ObjectSet;
-    readonly processingOperator: $SingleLinkAccessor<RecoveryOperator>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic3830SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,39 +70,39 @@ export namespace RecoveryBatch {
     /**
      *   property status: active
      *
-     *   display name: 'GrossWeightKg'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly grossWeightKg: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'ReceiptId'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IsHazardous'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isHazardous: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaterialCategory'
+     *   display name: 'RootCid'
      */
-    readonly materialCategory: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceFacilityId'
+     *   display name: 'StorageBackend'
      */
-    readonly sourceFacilityId: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -122,38 +115,44 @@ export namespace RecoveryBatch {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RecoveryBatch, RecoveryBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3830Receipt, Isic3830Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RecoveryBatch.Props = keyof RecoveryBatch.Props,
-  > = $Osdk.Instance<RecoveryBatch, OPTIONS, K>;
+    K extends keyof Isic3830Receipt.Props = keyof Isic3830Receipt.Props,
+  > = $Osdk.Instance<Isic3830Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RecoveryBatch.Props = keyof RecoveryBatch.Props,
+    K extends keyof Isic3830Receipt.Props = keyof Isic3830Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RecoveryBatch extends $ObjectTypeDefinition {
+export interface Isic3830Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RecoveryBatch';
-  primaryKeyApiName: 'batchId';
+  apiName: 'Isic3830Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RecoveryBatch.ObjectSet;
-    props: RecoveryBatch.Props;
-    linksType: RecoveryBatch.Links;
-    strictProps: RecoveryBatch.StrictProps;
-    requiredProps: 'batchId';
-    apiName: 'RecoveryBatch';
-    description: 'A single batch of incoming material submitted for recovery processing at a local materials-recovery facility.';
-    displayName: 'Recovery Batch';
+    objectSet: Isic3830Receipt.ObjectSet;
+    props: Isic3830Receipt.Props;
+    linksType: Isic3830Receipt.Links;
+    strictProps: Isic3830Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic3830Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-3830.';
+    displayName: 'ISIC-3830 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -161,28 +160,24 @@ export interface RecoveryBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      certifications: $ObjectMetadata.Link<MaterialGradeCertification, true>;
-      contaminationFlags: $ObjectMetadata.Link<ContaminationFlag, true>;
-      gradingRecords: $ObjectMetadata.Link<GradingRecord, true>;
-      impactReports: $ObjectMetadata.Link<ImpactReport, true>;
-      processingOperator: $ObjectMetadata.Link<RecoveryOperator, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic3830SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'batchId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,39 +205,39 @@ export interface RecoveryBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GrossWeightKg'
+       *   display name: 'OntologyVerificationState'
        */
-      grossWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'ReceiptId'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsHazardous'
+       *   display name: 'RepositoryAnchorId'
        */
-      isHazardous: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaterialCategory'
+       *   display name: 'RootCid'
        */
-      materialCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'SchemeEntryId'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceFacilityId'
+       *   display name: 'StorageBackend'
        */
-      sourceFacilityId: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -255,22 +250,28 @@ export interface RecoveryBatch extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RecoveryBatch';
+    rid: 'ri.Isic3830Receipt';
     status: 'ACTIVE';
-    titleProperty: 'batchId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RecoveryBatch = {
+export const Isic3830Receipt = {
   type: 'object',
-  apiName: 'RecoveryBatch',
+  apiName: 'Isic3830Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'batchId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RecoveryBatch',
+    rid: 'ri.Isic3830Receipt',
   },
-} satisfies RecoveryBatch & { internalDoNotUseMetadata: { rid: string } } as RecoveryBatch;
+} satisfies Isic3830Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic3830Receipt;

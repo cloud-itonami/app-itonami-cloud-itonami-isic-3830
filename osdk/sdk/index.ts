@@ -1,23 +1,16 @@
-export {
-  activateRecoveryOperator,
-  certifyMaterialGrade,
-  flagContamination,
-  gradeRecoveryBatch,
-  publishImpactReport,
-  registerRecoveryBatch,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ContaminationFlag,
-  GradingRecord,
-  ImpactReport,
-  MaterialGradeCertification,
-  RecoveryBatch,
-  RecoveryOperator,
+  RepositoryAnchor,
+  Isic3830ConceptNode,
+  Isic3830CrosswalkEdge,
+  Isic3830Receipt,
+  Isic3830SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

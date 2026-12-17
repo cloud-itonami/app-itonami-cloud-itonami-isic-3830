@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RecoveryBatch } from './RecoveryBatch.js';
+import type { Isic3830ConceptNode } from './Isic3830ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GradingRecord {
+export namespace Isic3830CrosswalkEdge {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'gradeLevel'
-    | 'gradingId'
-    | 'gradingTimestamp'
-    | 'inspectorId'
-    | 'netWeightKg'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentBatch: $SingleLinkAccessor<RecoveryBatch>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic3830ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace GradingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GradeLevel'
+     *   display name: 'MappingRelation'
      */
-    readonly gradeLevel: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GradingId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly gradingId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GradingTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly gradingTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InspectorId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly inspectorId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NetWeightKg'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly netWeightKg: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace GradingRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GradingRecord, GradingRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3830CrosswalkEdge, Isic3830CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GradingRecord.Props = keyof GradingRecord.Props,
-  > = $Osdk.Instance<GradingRecord, OPTIONS, K>;
+    K extends keyof Isic3830CrosswalkEdge.Props = keyof Isic3830CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic3830CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GradingRecord.Props = keyof GradingRecord.Props,
+    K extends keyof Isic3830CrosswalkEdge.Props = keyof Isic3830CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GradingRecord extends $ObjectTypeDefinition {
+export interface Isic3830CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GradingRecord';
-  primaryKeyApiName: 'gradingId';
+  apiName: 'Isic3830CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GradingRecord.ObjectSet;
-    props: GradingRecord.Props;
-    linksType: GradingRecord.Links;
-    strictProps: GradingRecord.StrictProps;
-    requiredProps: 'gradingId';
-    apiName: 'GradingRecord';
-    description: 'Verification record documenting the quality grade assigned to a recovery batch after inspection.';
-    displayName: 'Grading Record';
+    objectSet: Isic3830CrosswalkEdge.ObjectSet;
+    props: Isic3830CrosswalkEdge.Props;
+    linksType: Isic3830CrosswalkEdge.Links;
+    strictProps: Isic3830CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic3830CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-3830 concepts to external registries.';
+    displayName: 'ISIC-3830 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,42 @@ export interface GradingRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentBatch: $ObjectMetadata.Link<RecoveryBatch, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic3830ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'gradingId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface GradingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GradeLevel'
+       *   display name: 'MappingRelation'
        */
-      gradeLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GradingId'
+       *   display name: 'OntologyVerificationState'
        */
-      gradingId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GradingTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      gradingTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InspectorId'
+       *   display name: 'TargetConceptCode'
        */
-      inspectorId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NetWeightKg'
+       *   display name: 'TargetSchemeCode'
        */
-      netWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface GradingRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GradingRecord';
+    rid: 'ri.Isic3830CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'gradingId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GradingRecord = {
+export const Isic3830CrosswalkEdge = {
   type: 'object',
-  apiName: 'GradingRecord',
+  apiName: 'Isic3830CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'gradingId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GradingRecord',
+    rid: 'ri.Isic3830CrosswalkEdge',
   },
-} satisfies GradingRecord & { internalDoNotUseMetadata: { rid: string } } as GradingRecord;
+} satisfies Isic3830CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic3830CrosswalkEdge;
